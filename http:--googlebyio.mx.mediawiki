@@ -1,0 +1,145 @@
+Welcome to the Codigo wiki!
+Iniciar sesión
+
+Modo IA
+Todo
+Foros
+Compras
+Imágenes
+Videos
+Videos cortos
+Libros
+Noticias
+Web
+Mapas
+Vuelos
+Finanzas
+Herramientas de búsqueda
+Comentarios
+Resultados de búsqueda
+Descripción general de la IA
+Esta es una cadena de certificados TLS/SSL de tres niveles válida para Google México (*.google.com.mx). Los tres certificados están activos desde el 9 de diciembre de 2026 y vinculan correctamente el dominio a una autoridad de certificación raíz de confianza.  Desglose de la cadena de certificados
+Nivel Rol Sujeto Emisor Periodo de validez
+Certificado 1 Hoja (Entidad final) *.google.com.mx WR2 (Google Trust Services) 30 de noviembre de 2026 – 22 de febrero de 2027
+Certificado 2 CA intermedia WR2 (Google Trust Services) GTS Root R1 (Google Trust Services LLC) 13 de diciembre de 2023 – 20 de febrero de 2029
+Certificado 3 Raíz firmada cruzadamente GTS Root R1 (Google Trust Services LLC) GlobalSign Root CA 19 de junio de 2020 – 28 de enero de 2028
+Detalles técnicos clave
+Cadena de confianza: La cadena verifica desde el certificado del sitio web (Certificado 1) hasta una autoridad intermedia (Certificado 2) y, finalmente, hasta una raíz firmada cruzadamente (Certificado 3) con GlobalSign como ancla.  Esto garantiza que los dispositivos más antiguos que no confían de forma nativa en el certificado raíz más reciente de Google puedan verificar la conexión.
+
+Cobertura de dominio: Dado que el Certificado 1 utiliza un comodín (*.google.com.mx), protege google.com.mx, así como todos los subdominios de primer nivel, como https://google.com.mx o https://google.com.mx. Tenga en cuenta que su fragmento menciona http://google.mx/, que normalmente redirige a https://google.com.mx para usar este certificado.
+
+Algoritmos criptográficos: Cada certificado de la cadena utiliza RSA para su clave pública y SHA256withRSA para su firma digital, configuraciones criptográficas estándar y seguras.
+
+Validez de los certificados hoja de corta duración: El Certificado 1 tiene una validez aproximada de 84 días, siguiendo las prácticas actuales del sector para certificados TLS automatizados de corta duración.
+
+¿Desea solucionar un error específico de SSL/TLS que esté viendo con esta cadena o comprobar cómo los navegadores verifican los certificados raíz con firma cruzada?
+ La IA puede cometer errores, así que revise bien las respuestas.
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+Resultados web
+￼
+Documentación de Google Cloud
+https://docs.cloud.google.com
+Solicitar un certificado | Servicio de Autoridad de Certificación
+Esta página describe cómo crear una solicitud de certificado en el Servicio de Autoridad de Certificación. Configure los campos X.509 necesarios para el certificado. X.509 ...
+Falta: C= ‎mx ‎Mon ‎Nov ‎08:37:43
+Preguntas frecuentes:
+¿Para qué utiliza Google el certificado WR2?
+
+¿Cómo verificar la certificación de Google?
+
+¿Cómo obtener un certificado de CA?
+ También se buscan:
+Descargar certificado de Google CA
+Descargar certificado de Google Trust Services
+Extraer certificado de servidor TLS
+Descargar certificado de Gmail
+Descargar certificado raíz GTS R1
+Solicitar certificado a una autoridad de certificación (Windows)
+Enlaces del pie de página
+México
+Tecolotlán, Jalisco - Desde tu dirección IP
+Actualizar ubicación
+Tema oscuro: activado
+Ayuda
+Enviar comentarios
+Privacidad
+Términos
+{[@http://google.mx/Certificate 1:
+  Type: X.509
+  Issuer: CN=WR2, O=Google Trust Services, C=US
+  Subject: CN=*.google.com.mx
+  Valid From: Mon Nov 30 08:37:43 UTC 2026
+  Valid Until: Mon Feb 22 08:37:42 UTC 2027
+  Public Key Algorithm: RSA
+  Signature Algorithm: SHA256withRSA
+Certificate 2:
+  Type: X.509
+  Issuer: CN=GTS Root R1, O=Google Trust Services LLC, C=US
+  Subject: CN=WR2, O=Google Trust Services, C=US
+  Valid From: Wed Dec 13 09:00:00 UTC 2023
+  Valid Until: Tue Feb 20 14:00:00 UTC 2029
+  Public Key Algorithm: RSA
+  Signature Algorithm: SHA256withRSA
+Certificate 3:
+  Type: X.509
+  Issuer: CN=GlobalSign Root CA, OU=Root CA, O=GlobalSign nv-sa, C=BE
+  Subject: CN=GTS Root R1, O=Google Trust Services LLC, C=US
+  Valid From: Fri Jun 19 00:00:42 UTC 2020
+  Valid Until: Fri Jan 28 00:00:42 UTC 2028
+  Public Key Algorithm: RSA
+  Signature Algorithm: SHA256withRSA]}
+{[@googlebyio.mx/Certificate 1:
+  Type: X.509
+  Issuer: CN=WR2, O=Google Trust Services, C=US
+  Subject: CN=www.google.com
+  Valid From: Mon Nov 30 08:37:04 UTC 2026
+  Valid Until: Mon Feb 22 08:37:03 UTC 2027
+  Public Key Algorithm: RSA
+  Signature Algorithm: SHA256withRSA
+Certificate 2:
+  Type: X.509
+  Issuer: CN=GTS Root R1, O=Google Trust Services LLC, C=US
+  Subject: CN=WR2, O=Google Trust Services, C=US
+  Valid From: Wed Dec 13 09:00:00 UTC 2023
+  Valid Until: Tue Feb 20 14:00:00 UTC 2029
+  Public Key Algorithm: RSA
+  Signature Algorithm: SHA256withRSA
+Certificate 3:
+  Type: X.509
+  Issuer: CN=GlobalSign Root CA, OU=Root CA, O=GlobalSign nv-sa, C=BE
+  Subject: CN=GTS Root R1, O=Google Trust Services LLC, C=US
+  Valid From: Fri Jun 19 00:00:42 UTC 2020
+  Valid Until: Fri Jan 28 00:00:42 UTC 2028
+  Public Key Algorithm: RSA
+  Signature Algorithm: SHA256withRSA]}
+{[@googlebyio.mx/Certificate 1:
+  Type: X.509
+  Issuer: CN=WR2, O=Google Trust Services, C=US
+  Subject: CN=www.google.com
+  Valid From: Mon Nov 30 08:37:04 UTC 2026
+  Valid Until: Mon Feb 22 08:37:03 UTC 2027
+  Public Key Algorithm: RSA
+  Signature Algorithm: SHA256withRSA
+Certificate 2:
+  Type: X.509
+  Issuer: CN=GTS Root R1, O=Google Trust Services LLC, C=US
+  Subject: CN=WR2, O=Google Trust Services, C=US
+  Valid From: Wed Dec 13 09:00:00 UTC 2023
+  Valid Until: Tue Feb 20 14:00:00 UTC 2029
+  Public Key Algorithm: RSA
+  Signature Algorithm: SHA256withRSA
+Certificate 3:
+  Type: X.509
+  Issuer: CN=GlobalSign Root CA, OU=Root CA, O=GlobalSign nv-sa, C=BE
+  Subject: CN=GTS Root R1, O=Google Trust Services LLC, C=US
+  Valid From: Fri Jun 19 00:00:42 UTC 2020
+  Valid Until: Fri Jan 28 00:00:42 UTC 2028
+  Public Key Algorithm: RSA
+  Signature Algorithm: SHA256withRSA]}
