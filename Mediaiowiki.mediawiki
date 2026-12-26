@@ -1,0 +1,244 @@
+
+
+MediaWiki
+
+Buscar
+
+Menú de usuario
+Extensión: Traductor de Google
+Ahorrar
+Editar
+Esta extensión almacena su código fuente en una página wiki editable en lugar de en un repositorio de código. Por lo tanto, este código podría ser alterado maliciosamente.
+Podría contener vulnerabilidades de seguridad y no recibirá actualizaciones de localización de translatewiki.net. Se recomienda encarecidamente a los desarrolladores que alojen su código en un repositorio de código en lugar de una página wiki para que la extensión pueda mantenerse, revisarse y protegerse adecuadamente.
+Manual de extensiones de MediaWiki
+Estado de lanzamiento del Traductor de Google:
+estable
+
+Implementación
+Piel
+Descripción
+Agrega el cuadro del Traductor de Google a la barra lateral.
+Autor(es)
+Joachim De Schrijver ( charla joa_ds )
+Última versión
+0,3 (17/09/2018)
+MediaWiki
+1.30+
+Parámetros
+Ganchos utilizados
+Licencia
+Licencia pública general reducida de GNU 3.0 o posterior
+Descargar
+vea abajo
+Ejemplo
+MonteWiki.com
+La extensión Traductor de Google permite añadir fácilmente un cuadro de traducción de Google a una instancia de MediaWiki. Consulta la captura de pantalla y la guía de instalación para obtener más detalles. Esta extensión no requiere una cuenta de Google. Está basada en la extensión Google AdSense 2.
+
+Instalación
+editar
+Descarga la extensión (copia y pega los 4 archivos de abajo).
+Almacene los archivos en el extensions/GoogleTranslator directorio
+Agregue la siguiente línea a su archivo LocalSettings.php:
+requerir_una_vez "$IP/extensions/GoogleTranslator/GoogleTranslator.php";
+La configuración predeterminada es traducir del inglés al alemán y al francés. Estos valores predeterminados se pueden cambiar agregando las siguientes líneas en LocalSettings.php.
+$wgGoogleTranslatorOriginal  = Original idioma;          
+$wgGoogleTranslatorLanguages  = Idiomas a ser incluido en el traducción menú desplegable caja;
+Deje la lista de idiomas entre comillas simples en blanco para que todos los idiomas estén disponibles. Ejemplo de configuración
+$wgGoogleTranslatorOriginal  = 'en';          
+$wgGoogleTranslatorLanguages  = 'nl,fr,de';
+La descripción (etiqueta) del portlet se puede cambiar en MediaWiki:Googletranslator. Por defecto es "Traducir".
+Cuando se utiliza en combinación con otro complemento que agrega cuadros a la barra lateral, el orden en que se llama a la extensión en el archivo LocalSettings.php determinará el orden de los cuadros de la extensión en la barra lateral.
+Si el texto "Powered by Google Translate" aparece en tu página (MW 1.18.0), agrega lo siguiente a tu MediaWiki:Common.css y fuerza el ajuste.
+a.enlace al logotipo de Google imagen {
+    mostrar: ninguno;
+}
+Si desea ocultar el enlace que lleva a la página oficial del traductor de Google, agregue lo siguiente a su MediaWiki:Common.css y fuerce el ajuste.
+a.enlace al logotipo de Google {
+	mostrar:ninguno;
+}
+Encontrará más información, incluyendo una lista de los idiomas compatibles y las opciones de la barra de herramientas, en http://translate.google.com/translate_tools.
+
+
+Por defecto, el cuadro de extensión se mostrará al final de la barra lateral. Puede colocar el cuadro en cualquier lugar editando su página MediaWiki:Sidebar , insertando
+* traductor de Google
+en la posición que desee.
+Ejemplo (aparecerá un cuadro en la parte superior):
+
+* traductor de Google * navegación ** página principal|descripción de la página principal ** URL del portal|portal ** URL de eventos actuales|eventos actuales ** URL de cambios recientes|cambios recientes ** URL de página aleatoria|página aleatoria ** página de ayuda|ayuda * BUSCAR * CAJA DE HERRAMIENTAS * IDIOMAS
+Código
+editar
+GoogleTranslator.php
+editar
+<?php
+/**
+ * Extensión de MediaWiki para agregar el Traductor de Google en un portlet en la barra lateral.
+ * Las instrucciones de instalación se pueden encontrar en
+ * http://www.mediawiki.org/wiki/Extension:Google_Translator
+ *
+ * Esta extensión no añadirá el portlet del Traductor de Google a *ningún* tema
+ * que se usa con MediaWiki. Debido a inconsistencias en la apariencia.
+ * implementación, no se agregará a las siguientes apariencias:
+ * colonia azul, estándar, nostalgia
+ *
+ * @addtogroup Extensiones
+ * @autor Joachim De Schrijver
+ * @license LGPL
+ *
+ * Basado libremente en la extensión de Google AdSense de Siebrand Mazeland.
+ */
+
+/**
+ * Salir si se llama desde fuera de MediaWiki
+ */
+si( ¡definido( 'MEDIAWIKI' ) ) {
+	eco( "Este archivo es una extensión del software MediaWiki y no se puede utilizar de forma independiente."\norte" );
+	morir( 1 );
+}
+
+/**
+ * AJUSTES
+ * --------
+ * La descripción del portlet se puede cambiar en [[MediaWiki:Googletranslator]].
+ *
+ * Es posible que sea necesario restablecer las siguientes variables en su archivo LocalSettings.php.
+  */
+$wgGoogleTranslatorOriginal  = $wgLanguageCode; // Idiomas originales de la página que necesita traducción
+$wgGoogleTranslatorLanguages  = 'fr,de';        // Idiomas incluidos en el cuadro de traducción
+
+Créditos de extensión $wg['otro'][] = formación(
+	'nombre'           => 'Traductor de Google',
+	'versión'        => '0.3',
+	'autor'         => 'Joachim De Schrijver',
+	'descripción'    => 'Añade [https://translate.google.com Traductor de Google] a la barra lateral',
+	'mensaje de descripción' => 'googletranslator-desc',
+	'url'            => 'https://www.mediawiki.org/wiki/Extension:Google_Translator',
+);
+
+// Registrar clases y localizaciones
+$dir = nombre_del_directorio(__ARCHIVO__) . '/';
+$wgAutoloadClasses['GoogleTranslator'] = $dir . 'GoogleTranslator.class.php';
+$wgExtensionMensajesArchivos['GoogleTranslator'] = $dir . 'GoogleTranslator.i18n.php';
+
+// Gancho para modificar la barra lateral
+$wgGanchos['Barra lateral de SkinBuild'][] = 'GoogleTranslator::GoogleTranslatorInSidebar';
+
+//pie de página de JavaScript
+$wgGanchos['PielDespuésDelContenido'][] = función(&$datos, $piel) {
+	global $wgGoogleTranslatorOriginal,$wgGoogleTranslatorLanguages;
+	$datos .= 
+			"
+	<script>
+			función googleTranslateElementInit() {
+				nuevo google.translate.TranslateElement({
+					pageLanguage: '".$wgGoogleTranslatorOriginal."',
+					Idiomas incluidos: '".$wgGoogleTranslatorLanguages."'
+				}, 'google_translate_element');
+			}
+	</script>
+	<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>".
+			'';
+};
+GoogleTranslator.class.php
+editar
+<?php
+si (¡definido('MEDIAWIKI')) morir();
+/**
+ * Archivo de clase para la extensión GoogleTranslator
+ *
+ * @addtogroup Extensiones
+ * @autor Joachim De Schrijver
+ * @license LGPL
+ */
+clase Traductor de Google {
+	estático función Traductor de Google en la barra lateral( $piel, &$bar ) {
+		$bar[ 'Google Translate' ] = formación(
+			formación(
+				'html' => '<div id="google_translate_element"></div>',
+			),
+		);
+		devolver verdadero;
+	}
+}
+GoogleTranslator.css
+editar
+/**
+* Hoja de estilos para la extensión GoogleTranslator.
+*
+* Esto debería añadirse a [[MediaWiki:Common.css]] página al instalar esto
+* extensión y no debe modificarse. Puede modificar el código CSS en el
+* MediaWiki: página Common.css para ajustar el relleno, la alineación, etc.
+*
+* @addtogroup Extensiones
+*/
+
+/* Insertar el cuadro del Traductor de Google en el portlet de la barra lateral */
+#p-googleatranslator .pCuerpo {
+    acolchado superior: 5píxeles;
+    alineación de texto:  centro;
+}
+GoogleTranslator.i18n.php
+editar
+<?php
+/**
+ * Archivo de internacionalización para la extensión GoogleTranslator
+ *
+ * @addtogroup Extensiones
+ * @license LGPL
+ */
+
+$mensajes = formación();
+
+/** Inglés
+ * @autor Joachim De Schrijver
+ */
+$mensajes['en'] = formación(
+	'Google Translate'      => 'Traducir', # No traduzca ni duplique este mensaje a otros idiomas
+	'googletranslator-desc' => 'Añade [https://www.google.com/translate Traductor de Google] a la barra lateral',
+);
+
+/** Documentación del mensaje (Documentación del mensaje)
+ * @autor Joachim De Schrijver
+ */
+$mensajes['qqq'] = formación(
+	'googletranslator-desc' => Breve descripción de esta extensión, que se muestra en [[Special:Version]]. No traduzca ni modifique los enlaces.,
+);
+
+/** Alemán
+ * @autor Karsten Hoffmeyer
+ */
+$mensajes['Delaware'] = formación(
+	'googletranslator-desc' => 'Ermöglicht das Nutzen von [https://www.google.com/translate Google Translator] in der Seitenleiste',
+);
+
+/** Francés
+ * @autor Pierre Mavro
+ */
+$mensajes['fr'] = formación(
+	'googletranslator-desc' => 'Ajoute [https://www.google.com/translate Google Traduction] en la bare laterale',
+);
+
+/** ruso
+ * @autor Michael P Dubner
+ */
+$mensajes['ru'] = formación(
+	'googletranslator-desc' => 'Добавляет [https://www.google.com/translate Google Переводчик] en el bloque de navegación.',
+);
+Historial de versiones
+editar
+0,1 (17/06/2010)
+Versión inicial
+
+0,2 (15/12/2014)
+Se eliminó la llamada a wfLoadExtensionMessages; esto agrega compatibilidad con las versiones de MediaWiki >= 1.21.1, pero elimina la compatibilidad con MediaWiki 1.15.
+Recupera el script de Google Translate mediante una URL relativa al protocolo para una mejor compatibilidad con las wikis que utilizan HTTPS.
+0,3 (17/09/2018)
+Adaptado a la última versión 1.30
+Véase también
+editar
+Extensión: SubTranslate: proporciona traducción automática mediante la API de DeepL en subpáginas.
+Última edición hace 3 meses por Pristom
+MediaWiki
+Fundación Wikimedia
+Desarrollado por MediaWiki
+El texto está disponible bajo la licencia Creative Commons Atribución-CompartirIgual; pueden aplicarse términos adicionales. El texto en el espacio de nombres Ayuda: está disponible bajo la licencia Creative Commons CC0. Al usar este sitio, usted acepta los Términos de uso y la Política de privacidad.
+Política de privacidad Contactos legales y de seguridad Código de conducta Desarrolladores Estadística Declaración sobre cookies Condiciones de uso Vista de escritorio
